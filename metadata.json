@@ -1,0 +1,6 @@
+{
+  "name": "Momentum AI",
+  "description": "An AI-powered productivity platform that proactively prepares, prioritizes, and executes tasks to eliminate starting friction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

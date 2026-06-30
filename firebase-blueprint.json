@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and learning preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user identifier matching Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User profile name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile creation timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "A high-level mission or productive goal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Coding", "Research", "Meeting", "Interview", "Email", "Presentation", "Other"] },
+        "deadline": { "type": "string", "format": "date-time" },
+        "priority": { "type": "string", "enum": ["Urgent", "High", "Medium", "Low"] },
+        "estimatedDuration": { "type": "number", "description": "Estimated hours to complete" },
+        "requiredResources": { "type": "array" },
+        "executionPlan": { "type": "array" },
+        "whyFirst": { "type": "string", "description": "AI explanation of why this mission is prioritized" },
+        "status": { "type": "string", "enum": ["planned", "preparing", "executing", "completed", "abandoned"] },
+        "startDelay": { "type": "number", "description": "Start delay in seconds" },
+        "completionTime": { "type": "number", "description": "Time spent in execution in seconds" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "deadline", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "An actionable micro-task belonging to a mission",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "missionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "sequence": { "type": "number" },
+        "isNextBest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "missionId", "userId", "title", "completed", "sequence", "createdAt"]
+    },
+    "LearningAnalytics": {
+      "title": "LearningAnalytics",
+      "description": "Learning engine metrics monitored by AI based on habits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "startDelays": { "type": "array", "description": "Historical delay seconds before starting tasks" },
+        "completionTimes": { "type": "array", "description": "Historical seconds spent on completing tasks" },
+        "productiveHours": { "type": "array", "description": "Hours of the day when execution succeeds" },
+        "estimationErrors": { "type": "array", "description": "Difference between estimated and actual hours" },
+        "habitPatterns": { "type": "array", "description": "Identified behavior trends" },
+        "postponedCategories": { "type": "array", "description": "Categories frequently postponed" },
+        "executionSuccessRate": { "type": "number" },
+        "launchKitUsage": { "type": "number" },
+        "calendarUsage": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    },
+    "ChatHistory": {
+      "title": "ChatHistory",
+      "description": "Conversation logs with Momentum AI Companion",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "messages", "updatedAt"]
+    },
+    "DailyBrief": {
+      "title": "DailyBrief",
+      "description": "AI morning brief or end-of-day review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string", "enum": ["morning", "evening"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "type", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/missions/{missionId}": {
+      "schema": "Mission",
+      "description": "Missions or goals registered by user or AI"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Subtasks or micro-tasks detailing the mission"
+    },
+    "/learning_analytics/{userId}": {
+      "schema": "LearningAnalytics",
+      "description": "Learning engine metrics"
+    },
+    "/chat_history/{chatId}": {
+      "schema": "ChatHistory",
+      "description": "Contextual chat logs"
+    },
+    "/daily_briefs/{briefId}": {
+      "schema": "DailyBrief",
+      "description": "Morning briefs or evening review logs"
+    }
+  }
+}
